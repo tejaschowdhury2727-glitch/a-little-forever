@@ -1,0 +1,854 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100d10">
+<title>A Little Forever | A Special Surprise</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --bg:#100d10;
+ --panel:#1d171a;
+ --gold:#d9b77d;
+ --cream:#f7eadb;
+ --muted:#b5a6a0;
+ --rose:#c98e91;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+ background:var(--bg);
+ color:var(--cream);
+ font-family:'DM Sans',sans-serif;
+ min-height:100vh;
+ overflow-x:hidden;
+}
+
+button{font-family:inherit;cursor:pointer}
+
+#app{
+ min-height:100svh;
+ display:flex;
+ flex-direction:column;
+ position:relative;
+ overflow:hidden;
+ background:
+ radial-gradient(ellipse at 50% 20%,#50312c44,transparent 65%),
+ var(--bg);
+}
+
+.topbar{
+ position:absolute;
+ top:0;left:0;width:100%;
+ z-index:5;
+ padding:18px 18px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+}
+
+.brand{
+ font-family:'Cormorant Garamond',serif;
+ font-size:19px;
+ letter-spacing:2px;
+ color:var(--gold);
+}
+
+.music{
+ border:1px solid #d9b77d66;
+ background:#211a1b;
+ color:var(--gold);
+ padding:10px 14px;
+ border-radius:30px;
+ font-size:10px;
+ letter-spacing:1px;
+}
+
+.progress{
+ position:absolute;
+ top:64px;
+ left:20px;right:20px;
+ height:2px;
+ background:#ffffff18;
+ z-index:5;
+}
+
+.progress-fill{
+ height:100%;
+ width:0%;
+ background:var(--gold);
+ transition:width .5s;
+}
+
+.page{
+ display:none;
+ flex:1;
+ min-height:100svh;
+ padding:110px 23px 95px;
+ text-align:center;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ animation:appear .65s ease;
+}
+
+.page.active{display:flex}
+
+@keyframes appear{
+ from{opacity:0;transform:translateY(14px)}
+ to{opacity:1;transform:translateY(0)}
+}
+
+.eyebrow{
+ color:var(--gold);
+ font-size:10px;
+ letter-spacing:4px;
+ text-transform:uppercase;
+ margin-bottom:23px;
+}
+
+h1,h2,h3{
+ font-family:'Cormorant Garamond',serif;
+ font-weight:400;
+}
+
+h1{
+ font-size:clamp(58px,14vw,88px);
+ line-height:.95;
+}
+
+h2{
+ font-size:clamp(43px,11vw,64px);
+ line-height:1.04;
+}
+
+.gold{color:var(--gold)}
+.rose{color:var(--rose)}
+
+.desc{
+ color:var(--muted);
+ font-size:13px;
+ line-height:2;
+ max-width:340px;
+ margin:22px auto 0;
+}
+
+.symbol{
+ color:var(--gold);
+ font-size:42px;
+ margin-bottom:28px;
+ animation:float 3s ease-in-out infinite;
+}
+
+@keyframes float{
+ 50%{transform:translateY(-9px)}
+}
+
+.primary{
+ border:0;
+ background:var(--gold);
+ color:#171113;
+ padding:16px 27px;
+ margin-top:32px;
+ font-size:10px;
+ letter-spacing:2px;
+ text-transform:uppercase;
+ transition:.3s;
+}
+
+.primary:hover{
+ transform:translateY(-3px);
+ background:#f4dfba;
+}
+
+.secondary{
+ border:1px solid #d9b77d66;
+ color:var(--gold);
+ background:transparent;
+ padding:14px 22px;
+ font-size:10px;
+ letter-spacing:2px;
+ margin-top:15px;
+}
+
+.navigation{
+ position:absolute;
+ bottom:23px;
+ left:0;
+ width:100%;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ gap:12px;
+ padding:0 15px;
+ z-index:4;
+}
+
+.navbtn{
+ background:transparent;
+ color:var(--gold);
+ border:1px solid #d9b77d66;
+ padding:13px 19px;
+ font-size:10px;
+ letter-spacing:1.5px;
+}
+
+.navbtn.next{
+ background:var(--gold);
+ color:#171113;
+ border-color:var(--gold);
+}
+
+.navbtn:disabled{
+ opacity:.2;
+ cursor:not-allowed;
+}
+
+.counter{
+ font-size:10px;
+ color:var(--muted);
+ letter-spacing:1px;
+}
+
+.decor{
+ position:absolute;
+ color:#d9b77d22;
+ font-size:90px;
+ pointer-events:none;
+}
+
+.decor.one{top:17%;left:5%}
+.decor.two{bottom:17%;right:5%}
+
+.card{
+ width:100%;
+ max-width:390px;
+ background:linear-gradient(145deg,#261d20,#171315);
+ border:1px solid #d9b77d40;
+ padding:30px 22px;
+ margin-top:28px;
+}
+
+.gallery{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:10px;
+ width:100%;
+ max-width:430px;
+ margin-top:28px;
+}
+
+.gallery img{
+ width:100%;
+ height:190px;
+ object-fit:cover;
+ filter:brightness(.83);
+}
+
+.gallery img:first-child{
+ grid-column:span 2;
+ height:230px;
+}
+
+.caption{
+ color:var(--gold);
+ font-family:'Cormorant Garamond',serif;
+ font-size:18px;
+ margin-top:7px;
+}
+
+.memory{
+ background:#21191b;
+ padding:14px;
+ border:1px solid #ffffff12;
+}
+
+.timeline{
+ text-align:left;
+ max-width:350px;
+ width:100%;
+ border-left:1px solid #d9b77d66;
+ margin:32px auto 0;
+ padding-left:25px;
+}
+
+.event{
+ position:relative;
+ margin-bottom:30px;
+}
+
+.event:before{
+ content:"";
+ position:absolute;
+ left:-31px;
+ top:5px;
+ width:10px;height:10px;
+ background:var(--gold);
+ border-radius:50%;
+}
+
+.event small{
+ color:var(--gold);
+ letter-spacing:2px;
+ font-size:9px;
+}
+
+.event h3{
+ font-size:27px;
+ margin:5px 0;
+}
+
+.event p{
+ color:var(--muted);
+ font-size:12px;
+ line-height:1.8;
+}
+
+.reason{
+ width:100%;
+ max-width:350px;
+ padding:19px;
+ background:#21191b;
+ border:1px solid #d9b77d44;
+ margin-top:11px;
+ text-align:left;
+ color:var(--cream);
+}
+
+.reason span{
+ color:var(--gold);
+ margin-right:12px;
+}
+
+.reason p{
+ display:none;
+ color:var(--muted);
+ font-size:12px;
+ line-height:1.8;
+ margin-top:12px;
+}
+
+.reason.open p{display:block}
+
+.envelope{
+ font-size:70px;
+ margin:22px 0;
+}
+
+.letter{
+ background:#f2e4d2;
+ color:#33252a;
+ max-width:360px;
+ padding:25px;
+ margin-top:20px;
+ display:none;
+ font-family:'Cormorant Garamond',serif;
+ font-size:22px;
+ line-height:1.6;
+ text-align:left;
+}
+
+.letter.open{
+ display:block;
+ animation:appear .7s;
+}
+
+.final-heart{
+ font-size:60px;
+ color:var(--rose);
+ margin:30px;
+ animation:heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat{
+ 50%{transform:scale(1.17)}
+}
+
+footer{
+ position:absolute;
+ bottom:6px;
+ text-align:center;
+ width:100%;
+ font-size:8px;
+ letter-spacing:2px;
+ color:#84756e;
+ padding:5px;
+}
+
+.sparkle{
+ position:fixed;
+ pointer-events:none;
+ z-index:20;
+ animation:rise 4s linear forwards;
+}
+
+@keyframes rise{
+ to{transform:translateY(-105vh) rotate(90deg);opacity:0}
+}
+
+@media(min-width:700px){
+ .page{padding-left:10%;padding-right:10%}
+ .gallery{max-width:550px}
+ .gallery img{height:230px}
+ .gallery img:first-child{height:310px}
+}
+</style>
+</head>
+
+<body>
+
+<div id="app">
+
+<div class="topbar">
+ <div class="brand">A LITTLE FOREVER ♡</div>
+ <button class="music" id="musicBtn">♫ MUSIC OFF</button>
+</div>
+
+<div class="progress">
+ <div class="progress-fill" id="progressFill"></div>
+</div>
+
+<!-- PAGE 1 -->
+
+<section class="page active">
+
+ <div class="decor one">✧</div>
+ <div class="decor two">♡</div>
+
+ <div class="symbol">✧</div>
+
+ <div class="eyebrow">A SPECIAL LITTLE SURPRISE</div>
+
+ <h1>A Little<br><span class="gold">Forever.</span></h1>
+
+ <p class="desc">
+ Some moments deserve more than words.
+ Someone made this little world just for you.
+ </p>
+
+ <button class="primary" onclick="nextPage()">
+ Open Your Surprise ✧
+ </button>
+
+</section>
+
+<!-- PAGE 2 -->
+
+<section class="page">
+
+ <div class="symbol">♡</div>
+
+ <div class="eyebrow">TODAY IS YOUR DAY</div>
+
+ <h2>Happy Birthday,<br><span class="gold" id="nameDisplay">Beautiful Soul</span></h2>
+
+ <div style="color:var(--gold);margin:25px">──────── ✦ ────────</div>
+
+ <p class="desc">
+ Another year of beautiful possibilities,
+ unforgettable moments and dreams waiting
+ to become reality.
+ Today, the world celebrates you.
+ </p>
+
+ <button class="primary" onclick="nextPage()">There's More ♡</button>
+
+</section>
+
+<!-- PAGE 3 -->
+
+<section class="page">
+
+ <div class="eyebrow">A COLLECTION OF MOMENTS</div>
+
+ <h2>Little <span class="gold">Memories.</span></h2>
+
+ <p class="desc">
+ Every picture tells a story.
+ Every memory deserves to be kept.
+ </p>
+
+ <div class="gallery">
+
+  <div class="memory">
+   <img src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=900" alt="Memory one">
+   <div class="caption">Beautiful moments ♡</div>
+  </div>
+
+  <div class="memory">
+   <img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=600" alt="Memory two">
+   <div class="caption">Little happiness</div>
+  </div>
+
+  <div class="memory">
+   <img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?w=600" alt="Memory three">
+   <div class="caption">Forever memories</div>
+  </div>
+
+ </div>
+
+ <p class="desc">Replace these sample photos with your own memories.</p>
+
+</section>
+
+<!-- PAGE 4 -->
+
+<section class="page">
+
+ <div class="eyebrow">EVERY STORY HAS A BEGINNING</div>
+
+ <h2>Our <span class="gold">Story.</span></h2>
+
+ <p class="desc">A few little chapters worth remembering.</p>
+
+ <div class="timeline">
+
+  <div class="event">
+   <small>CHAPTER 01</small>
+   <h3>The Beginning</h3>
+   <p>Some beautiful things begin when we least expect them.</p>
+  </div>
+
+  <div class="event">
+   <small>CHAPTER 02</small>
+   <h3>Little Moments</h3>
+   <p>Ordinary days become extraordinary memories.</p>
+  </div>
+
+  <div class="event">
+   <small>CHAPTER 03</small>
+   <h3>Our Adventures</h3>
+   <p>New memories, unexpected laughter and stories to tell.</p>
+  </div>
+
+  <div class="event">
+   <small>CHAPTER 04</small>
+   <h3>To Be Continued...</h3>
+   <p>The most beautiful chapters are still ahead.</p>
+  </div>
+
+ </div>
+
+</section>
+
+<!-- PAGE 5 -->
+
+<section class="page">
+
+ <div class="eyebrow">A FEW LITTLE REMINDERS</div>
+
+ <h2>Why You're <span class="gold">Special.</span></h2>
+
+ <p class="desc">Tap each card to reveal a little message.</p>
+
+ <button class="reason" onclick="this.classList.toggle('open')">
+  <span>✦</span> Your beautiful smile
+  <p>It can make even an ordinary day feel special.</p>
+ </button>
+
+ <button class="reason" onclick="this.classList.toggle('open')">
+  <span>♡</span> Your kind heart
+  <p>The world needs more people with kindness like yours.</p>
+ </button>
+
+ <button class="reason" onclick="this.classList.toggle('open')">
+  <span>✧</span> Your little quirks
+  <p>All the little things that make you wonderfully unique.</p>
+ </button>
+
+ <button class="reason" onclick="this.classList.toggle('open')">
+  <span>∞</span> Simply being you
+  <p>You don't need to be anyone else to be special.</p>
+ </button>
+
+</section>
+
+<!-- PAGE 6 -->
+
+<section class="page">
+
+ <div class="eyebrow">SOMETHING FROM THE HEART</div>
+
+ <h2>A Secret <span class="gold">Letter.</span></h2>
+
+ <div class="envelope">💌</div>
+
+ <p class="desc">
+ There's a little message waiting for you.
+ Take a moment and open it.
+ </p>
+
+ <button class="primary" id="openLetter" onclick="toggleLetter()">
+ Open My Letter
+ </button>
+
+ <div class="letter" id="letter">
+  Dear Beautiful Soul,
+
+  <br><br>
+
+  I hope life gives you a thousand reasons
+  to smile. May your dreams grow bigger,
+  your days become brighter and your
+  heart always find happiness.
+
+  <br><br>
+
+  You are one of a kind. Never forget that.
+
+  <br><br>
+
+  With lots of love,
+
+  <br>
+  Someone who thinks you're special. ♡
+ </div>
+
+</section>
+
+<!-- PAGE 7 -->
+
+<section class="page">
+
+ <div class="eyebrow">ONE LAST LITTLE SURPRISE</div>
+
+ <h2>Stay <span class="gold">Magical.</span></h2>
+
+ <div class="final-heart">♡</div>
+
+ <p class="desc">
+ May this year bring you beautiful beginnings,
+ unexpected happiness and memories
+ that stay with you forever.
+ </p>
+
+ <h3 class="gold" style="font-size:32px;margin-top:28px">
+ Forever & Always.
+ </h3>
+
+ <button class="primary" onclick="celebrate()">
+ Make A Wish ✨
+ </button>
+
+ <button class="secondary" onclick="restart()">
+ Experience Again ↻
+ </button>
+
+</section>
+
+<div class="navigation">
+ <button class="navbtn" id="backBtn" onclick="prevPage()">← BACK</button>
+ <span class="counter" id="counter">01 / 07</span>
+ <button class="navbtn next" id="nextBtn" onclick="nextPage()">NEXT →</button>
+</div>
+
+<footer>MADE WITH LOVE · A LITTLE FOREVER</footer>
+
+</div>
+
+<script>
+
+// ===================================
+// PERSONALIZATION SETTINGS
+// ===================================
+
+const CONFIG = {
+ name: "Beautiful Soul"
+};
+
+document.getElementById("nameDisplay").textContent=CONFIG.name;
+
+// ===================================
+// MULTI PAGE NAVIGATION
+// ===================================
+
+const pages=document.querySelectorAll(".page");
+let currentPage=0;
+
+function showPage(index){
+
+ currentPage=index;
+
+ pages.forEach((page,i)=>{
+  page.classList.toggle("active",i===index);
+ });
+
+ document.getElementById("counter").textContent=
+  String(index+1).padStart(2,"0")+" / 07";
+
+ document.getElementById("progressFill").style.width=
+  ((index+1)/pages.length*100)+"%";
+
+ document.getElementById("backBtn").disabled=index===0;
+
+ document.getElementById("nextBtn").disabled=
+  index===pages.length-1;
+
+ document.getElementById("nextBtn").textContent=
+  index===pages.length-1?"FINISHED":"NEXT →";
+
+ window.scrollTo({top:0,behavior:"smooth"});
+
+}
+
+function nextPage(){
+ if(currentPage<pages.length-1){
+  showPage(currentPage+1);
+ }
+}
+
+function prevPage(){
+ if(currentPage>0){
+  showPage(currentPage-1);
+ }
+}
+
+function restart(){
+ showPage(0);
+}
+
+// ===================================
+// LETTER ANIMATION
+// ===================================
+
+function toggleLetter(){
+
+ const letter=document.getElementById("letter");
+ const btn=document.getElementById("openLetter");
+
+ letter.classList.toggle("open");
+
+ btn.textContent=letter.classList.contains("open")
+  ?"Close Letter"
+  :"Open My Letter";
+
+}
+
+// ===================================
+// FLOATING HEARTS
+// ===================================
+
+function celebrate(){
+
+ const symbols=["♡","♥","✦","✧","✨"];
+
+ for(let i=0;i<35;i++){
+
+  setTimeout(()=>{
+
+   const item=document.createElement("div");
+
+   item.className="sparkle";
+   item.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+
+   item.style.left=Math.random()*100+"vw";
+   item.style.bottom="-20px";
+   item.style.fontSize=(15+Math.random()*24)+"px";
+   item.style.color="#d9b77d";
+
+   document.body.appendChild(item);
+
+   setTimeout(()=>item.remove(),4100);
+
+  },i*90);
+
+ }
+
+}
+
+// ===================================
+// ORIGINAL AMBIENT MUSIC
+// ===================================
+
+let audio=null;
+let master=null;
+let musicOn=false;
+let timer=null;
+let note=0;
+
+const melody=[
+ 261.63,329.63,392,329.63,
+ 293.66,349.23,440,349.23,
+ 261.63,329.63,392,523.25
+];
+
+function playNote(){
+
+ if(!musicOn)return;
+
+ const osc=audio.createOscillator();
+ const gain=audio.createGain();
+
+ osc.type="sine";
+ osc.frequency.value=melody[note%melody.length];
+
+ gain.gain.setValueAtTime(0,audio.currentTime);
+ gain.gain.linearRampToValueAtTime(.035,audio.currentTime+.4);
+ gain.gain.exponentialRampToValueAtTime(.001,audio.currentTime+2);
+
+ osc.connect(gain);
+ gain.connect(master);
+
+ osc.start();
+ osc.stop(audio.currentTime+2.1);
+
+ note++;
+
+}
+
+async function toggleMusic(){
+
+ if(!audio){
+
+  const AudioContext=window.AudioContext||
+  window.webkitAudioContext;
+
+  audio=new AudioContext();
+
+  master=audio.createGain();
+  master.gain.value=.5;
+  master.connect(audio.destination);
+
+ }
+
+ const btn=document.getElementById("musicBtn");
+
+ if(!musicOn){
+
+  await audio.resume();
+
+  musicOn=true;
+  playNote();
+
+  timer=setInterval(playNote,1800);
+
+  btn.textContent="♫ MUSIC ON";
+
+ }else{
+
+  musicOn=false;
+  clearInterval(timer);
+
+  await audio.suspend();
+
+  btn.textContent="♫ MUSIC OFF";
+
+ }
+
+}
+
+document.getElementById("musicBtn")
+.addEventListener("click",toggleMusic);
+
+showPage(0);
+
+</script>
+
+</body>
+</html>
